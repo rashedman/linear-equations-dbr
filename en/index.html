@@ -745,9 +745,14 @@
 
       <div id="remedialBox" style="display:none; padding:14px; border:1px solid #fde68a; background:#fffbeb; border-radius:10px;">
         <h3>Remedial Track (Step-by-Step Support)</h3>
-        <div style="background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.86rem;">
+        <div style="background:#fff; border:1px solid #fcd34d; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.86rem;">
           <strong>Quick Reminder:</strong>
           (1) What follows "from" comes first | (2) Check membership in <span class="ltr">N, Z, Q</span> | (3) Flip sign / use inverse operation | (4) Distribute to every term inside parentheses.
+        </div>
+        <div style="background:#fef2f2; border:1.5px solid #ef4444; border-radius:8px; padding:9px 12px; margin-bottom:12px; font-size:0.83rem; color:#7f1d1d;">
+          <strong>🚨 STOP &amp; Check the Replacement Set!</strong><br>
+          After solving for <span class="ltr">x</span>, ask: Does it belong to the requested set?
+          <span class="ltr">N</span> (no negatives/fractions) | <span class="ltr">Z</span> (whole integers only) | <span class="ltr">Q</span> (includes fractions). If not ⇒ S.S. = <strong><span class="ltr">∅</span></strong>.
         </div>
 
         <p style="font-size:0.88rem;"><strong>Remedial (1):</strong> Find the solution set of <span class="ltr">3(x - 2) = -12</span> in <span class="ltr">N</span>:</p>
@@ -825,6 +830,12 @@
       <label><strong>1. Write the linear equation (let width = <span class="ltr">x</span>):</strong></label>
       <input type="text" id="perfEq" placeholder="Example: 2(x + x + 15) = 180" style="width:100%; padding:8px; margin:4px 0 10px 0; border:1px solid #cbd5e1; border-radius:6px;">
       <label><strong>2. Find the width and length. Are these dimensions valid if the carpenter requires whole integers (no decimals)? Explain:</strong></label>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;">
+        <span style="font-size:0.78rem; color:#475569; align-self:center;">✍️ Sentence Starters (click to insert):</span>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'Width = ... cm, and Length = ... cm.'">Width &amp; Length</button>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'Not valid because ... does not belong to Z (integers).'">Reason (Not Valid)</button>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'Valid because both dimensions belong to Z.'">Reason (Valid)</button>
+      </div>
       <textarea id="perfAns" rows="3" placeholder="Write your solution and explanation here..."></textarea>
       <button class="btn" style="margin-top:8px;" onclick="savePerf()">Save Performance Task &amp; View Rubric</button>
       <div id="perfFb" class="feedback-box"></div>
