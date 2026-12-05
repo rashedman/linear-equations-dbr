@@ -782,9 +782,14 @@
       <h2 id="adaptiveTitle">مسارك التكيفي المخصّص</h2>
       <div id="remedialBox" style="display:none; padding:14px; border:1px solid #fde68a; background:#fefce8; border-radius:10px;">
         <h3>المسار العلاجي (تقوية المهارات الأساسية خطوة بخطوة)</h3>
-        <div style="background:#fff; border:1px solid #fde68a; border-radius:8px; padding:10px; margin-bottom:12px; font-size:0.84rem;">
+        <div style="background:#fff; border:1px solid #fde68a; border-radius:8px; padding:10px; margin-bottom:10px; font-size:0.84rem;">
           <strong>تذكير سريع قبل التدريب:</strong>
           (1) ما بعد «من» يُكتب أولاً | (2) افحص انتماء الناتج لـ <span class="ltr">N, Z, Q</span> | (3) اعكس الإشارة عند النقل | (4) وزّع الضرب على كل حدود القوس.
+        </div>
+        <div style="background:#fef2f2; border:1.5px solid #ef4444; border-radius:8px; padding:9px 12px; margin-bottom:12px; font-size:0.83rem; color:#7f1d1d;">
+          <strong>🚨 قف وتأكد من مجموعة التعويض قبل كتابة الحل!</strong><br>
+          بعد إيجاد قيمة <span class="ltr">x</span> اسأل نفسك: هل تنتمي للمجموعة المطلوبة؟
+          <span class="ltr">N</span> (لا سالب ولا كسور) | <span class="ltr">Z</span> (سالب وموجب صحيح بدون كسور) | <span class="ltr">Q</span> (تشمل الكسور). إذا لم تنتمِ ⇐ <strong><span class="ltr">∅</span></strong>.
         </div>
 
         <p style="font-size:0.88rem;"><strong>تدريب علاجي (1):</strong> أوجد مجموعة حل <span class="ltr">3(x - 2) = -12</span> في <span class="ltr">N</span>:</p>
@@ -862,6 +867,12 @@
       <label><strong>1. اكتب المعادلة الخطية (بفرض العرض = x):</strong></label>
       <input type="text" id="perfEq" placeholder="مثال: 2(x + x + 15) = 180" style="width:100%; padding:8px; margin:4px 0 10px 0; border:1px solid #cbd5e1; border-radius:6px;">
       <label><strong>2. ما قيمة العرض والطول؟ وهل تصلح الأبعاد إذا اشترط النجار أعداداً صحيحة بدون كسور؟ فسّر إجابتك:</strong></label>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;">
+        <span style="font-size:0.78rem; color:#475569; align-self:center;">✍️ قوالب مساعدة للكتابة (اضغط لإدراجها):</span>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'العرض = ... سم، والطول = ... سم.'">العرض والطول</button>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'لا تصلح الأبعاد لأن ... لا ينتمي لمجموعة الأعداد الصحيحة Z.'">التفسير (لا تصلح)</button>
+        <button type="button" class="chip" onclick="document.getElementById('perfAns').value += (document.getElementById('perfAns').value ? ' ' : '') + 'تصلح الأبعاد لأنها تنتمي إلى Z.'">التفسير (تصلح)</button>
+      </div>
       <textarea id="perfAns" rows="3" placeholder="اكتب الحل والتفسير هنا..."></textarea>
       <button class="btn" style="margin-top:8px;" onclick="savePerf()">حفظ المهمة الأدائية وعرض سلم التقدير</button>
       <div id="perfFb" class="feedback-box"></div>
